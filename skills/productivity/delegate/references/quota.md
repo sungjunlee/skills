@@ -14,6 +14,8 @@ Use the first that applies:
 2. A figure the user already gave.
 3. Neither: the pool is `unknown`.
 
+A vendor can change how much a model draws from a subscription pool, for example a usage multiplier on a newly released model. The multiplier lasts only as long as the vendor keeps it, so read the pool when the model changes, and do not scale a past reading by it.
+
 Per-session token or cost logs show spending, not remaining headroom.
 
 Report the time, route, and each window's remaining value, unit, reset, and source. Omit email and credentials. Missing fields stay `unknown`; an error or empty response is `unknown`, not zero. A past reading is not a current one.

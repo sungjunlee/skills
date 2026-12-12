@@ -25,8 +25,6 @@ Use only when the user asks for a recommendation or gives a fuzzy model name. Pr
 | `kimi-k3` | Long-horizon coding, tool-heavy knowledge work, or multimodal implementation where completion quality matters more than latency. | route default; API ships `max` thinking, `low` and `high` announced | frontier; high output-token and latency risk |
 | `qwen3.8-max` | Complex reasoning and coding through Alibaba's Token Plan. Off-peak Credits are 50% off daily 22:00–08:00 UTC+8, so defer batchable work to that window. | route default; API has a thinking toggle, no graded effort | subscription |
 
-On 2026-12-12, `codex` 0.172.0 on this account rejected `gpt-6.3-astra` ("not supported when using Codex with a ChatGPT account") and its model cache had no 6.3 entry; `codex` 0.177.3 ran it. OpenAI's Codex changelog lists 0.177.3 as making GPT-6.3 Astra the default model. Update `codex` before dispatching it, and confirm `cursor-agent models` for `cursor/*` ids. `opencode-go/` held no GPT-6.3 id.
-
 Gemini 4 Carbon (`gemini-4-carbon`) is on the Gemini API. Google describes it as its most capable reasoning model: 1M context, thinking `low`/`medium`/`high` (default `medium`), and the same standard price schedule as Argon. Antigravity documents it for Google AI Ultra and Enterprise, not Google AI Pro. It was absent from this account's `agy models` on 2026-11-22, so there is no `agy/*` id here; confirm `agy models` before dispatch and do not invent one.
 
 ## Value and other families

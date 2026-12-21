@@ -43,7 +43,7 @@ Gemini 4 Carbon (`gemini-4-carbon`) is on the Gemini API. Google describes it as
 | `minimax-m3` | Long-context, multimodal, or general agentic coding. | `high` for complex agentic work; otherwise route default | mid |
 | `mimo-v2.6-pro` | Long-horizon agentic and full-modal work at open-weight prices; trails on terminal-heavy tasks. | route default; API thinking on/off only (default on), no graded effort | $0.435/$0.87 per 1M in/out, batch half price; `mimo-v2.6-pro-ultraspeed` 10× price for speed |
 | `mimo-v2.6-flash` | Cheap full-modal (image/video/audio) work with 1M context and tool calling. | as MiMo V2.6 Pro | cheap; $0.14/$0.28 per 1M in/out, batch half price |
-| `deepseek-v4.1-flash` | Fast coding iterations, image input, and longer agent tasks. DeepSeek API `deepseek-flash` serves V4.1-Flash-1214, including requests under legacy V4 Flash aliases. | route default; API `low`/`high`/`max` | cheap; $0.30/$1.20 per 1M in/out at peak (weekdays 01:00–04:00 and 06:00–10:00 UTC, excluding Chinese public holidays), half off-peak |
+| `deepseek-v4.1-flash` | Fast coding iterations, image input, and longer agent tasks. DeepSeek API `deepseek-flash` serves V4.1-Flash-1214, including requests under legacy V4 Flash aliases. | route default; API `low`/`high`/`max` | cheap; $0.30/$1.20 per 1M in/out at peak, half off-peak |
 
 ## Sources
 

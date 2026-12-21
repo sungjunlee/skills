@@ -28,7 +28,7 @@ If the resolved profile includes an effort, translate it with the Effort argv co
 
 | Provider | Run argv | Effort argv | Stdin | List models |
 |---|---|---|---|---|
-| `opencode/*`, `opencode-go/*` | `opencode run --auto --print-logs --log-level error -m <model> <prompt>` (opencode 2.0.10 rejects `ERROR`) | `--variant <effort>` (provider-specific) | `DEVNULL` | `opencode models [provider]` |
+| `opencode/*`, `opencode-go/*` | `opencode run --auto --print-logs --log-level error -m <model> <prompt>` (opencode 2.0.10 rejects `ERROR`) | `--variant <effort>` (provider-specific) | `DEVNULL` | `opencode models` |
 | `claude/*` | `claude -p --permission-mode auto --model <model> <prompt>` | `--effort <low\|medium\|high\|xhigh\|max>` | `DEVNULL` | — (use a full id from current docs, or a latest-family alias only when the user asks for latest) |
 | `codex/*` | `codex exec --dangerously-bypass-approvals-and-sandbox -m <model> <prompt>` | argv entries `-c` + `model_reasoning_effort="<effort>"` (model-specific) | `DEVNULL` | — (check `~/.codex/config.toml` and current docs) |
 | `pi/*` | `pi --print --model <model> --no-session <prompt>` | `--thinking <off\|minimal\|low\|medium\|high\|xhigh\|max>` | `DEVNULL` | `pi --list-models [search]` |
@@ -40,7 +40,7 @@ If the resolved profile includes an effort, translate it with the Effort argv co
 
 > A `<provider>/*` pattern also matches its bare `<provider>` route. If `<model>` is omitted, drop that row's model selector with its value — a bare flag would absorb the prompt — and the CLI uses its configured default, except on `cursor/*`, where the omission selects its `auto` mode rather than a fixed model (see "Effort and id shape").
 
-For CLI-selector routes such as `claude/<model>` or `reasonix/<model>`, `<model>` is the suffix after the first slash. For `opencode/<model>`, resolve that suffix against the live list and pass the returned full id. An `opencode-go/<model>` route is already a live OpenCode `provider/model` id, so preserve the whole route.
+For CLI-selector routes such as `claude/<model>` or `reasonix/<model>`, `<model>` is the suffix after the first slash. For `opencode/<model>`, resolve that suffix against the live list and pass the returned full id. An `opencode-go/<model>` route is already a live OpenCode `provider/model` id, so pass `opencode-go/qwen4-max` or `opencode-go/deepseek-v4.1-flash` unchanged.
 
 ## Home route per family
 

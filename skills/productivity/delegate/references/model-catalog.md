@@ -1,6 +1,6 @@
 # Model catalog
 
-Last checked: 2026-12-22 for Opus and Sonnet 5.6; 2026-12-12 for the GPT-6.3 Astra row; 2026-11-22 for the Gemini rows; 2026-11-18 for the rest. Treat as stale after 30 days.
+Last checked: 2026-12-22 for Opus and Sonnet 5.6, Qwen4 Max, and DeepSeek V4.1 Flash; 2026-12-12 for the GPT-6.3 Astra row; 2026-11-22 for the Gemini rows; 2026-11-18 for the rest. Treat as stale after 30 days.
 
 Use only when the user asks for a recommendation or gives a fuzzy model name. Prefer live provider model lists when available. These are bare family slugs, not routes: resolve the route first from the home-route table in `cli-invocations.md`, then adapt the slug to that route's id shape.
 
@@ -25,6 +25,7 @@ Use only when the user asks for a recommendation or gives a fuzzy model name. Pr
 | `gemini-4-hydrogen` | Everyday coding and agentic workflows; API 1M context. | `medium` on `agy/*`; API default `high`; `xhigh` only where task evals show a gain over `high` | $1.50/$7.50 per 1M in/out, $0.075 cached input (implicit caching only); flat across the API 1M window; batch half price |
 | `muse-wonder-1.0` | Long-running coding agents and computer use; 1M context. Below Opus 5.5 on an independent index at the same per-token price, using about half the output tokens. | no vendor guidance (Cursor lists `minimal`–`max`) | premium; $4/$20 per 1M in/out, $0.20 cached input, no long-context premium; Meta's API does not train on it, but Muse Code subscriptions default to Contributor mode, which does |
 | `kimi-k3` | Long-horizon coding, tool-heavy knowledge work, or multimodal implementation where completion quality matters more than latency. | route default; API ships `max` thinking, `low` and `high` announced | frontier; high output-token and latency risk |
+| `qwen4-max` | Qwen flagship for complex reasoning, coding, and long documents. | route default; API thinking on by default | subscription or API; $1.50/$4.50 per 1M in/out (International), $1.413/$4.24 (Global) |
 | `qwen3.8-max` | Complex reasoning and coding through Alibaba's Token Plan. Off-peak Credits are 50% off daily 22:00–08:00 UTC+8, so defer batchable work to that window. | route default; API has a thinking toggle, no graded effort | subscription |
 
 Gemini 4 Carbon (`gemini-4-carbon`) is on the Gemini API. Google describes it as its most capable reasoning model: 1M context, thinking `low`/`medium`/`high` (default `medium`), and the same standard price schedule as Argon. Antigravity documents it for Google AI Ultra and Enterprise, not Google AI Pro. It was absent from this account's `agy models` on 2026-11-22, so there is no `agy/*` id here; confirm `agy models` before dispatch and do not invent one.
@@ -42,7 +43,7 @@ Gemini 4 Carbon (`gemini-4-carbon`) is on the Gemini API. Google describes it as
 | `minimax-m3` | Long-context, multimodal, or general agentic coding. | `high` for complex agentic work; otherwise route default | mid |
 | `mimo-v2.6-pro` | Long-horizon agentic and full-modal work at open-weight prices; trails on terminal-heavy tasks. | route default; API thinking on/off only (default on), no graded effort | $0.435/$0.87 per 1M in/out, batch half price; `mimo-v2.6-pro-ultraspeed` 10× price for speed |
 | `mimo-v2.6-flash` | Cheap full-modal (image/video/audio) work with 1M context and tool calling. | as MiMo V2.6 Pro | cheap; $0.14/$0.28 per 1M in/out, batch half price |
-| `deepseek-v4.1-flash` | Bounded coding, fast iteration, cheap retries, and image input; API id `deepseek-flash` (V4.1-Flash-1017), which also serves the retired V4 ids. 1017 lifts the vendor's Terminal-Bench 4.0 from 31.2 to 42.3 and claims shorter output; still compare cost per task, since an independent index measured about 2× median output tokens. | route default; API `low`/`high`/`max` | cheap; $0.30/$1.20 per 1M in/out at peak (weekdays 01:00–04:00 and 06:00–10:00 UTC), half off-peak |
+| `deepseek-v4.1-flash` | Fast coding iterations, image input, and longer agent tasks. DeepSeek API `deepseek-flash` serves V4.1-Flash-1214, including requests under legacy V4 Flash aliases. | route default; API `low`/`high`/`max` | cheap; $0.30/$1.20 per 1M in/out at peak (weekdays 01:00–04:00 and 06:00–10:00 UTC, excluding Chinese public holidays), half off-peak |
 
 ## Sources
 
@@ -54,7 +55,7 @@ Gemini 4 Carbon (`gemini-4-carbon`) is on the Gemini API. Google describes it as
 - [Moonshot Kimi K3](https://www.kimi.com/blog/kimi-k3)
 - [Xiaomi MiMo model releases](https://mimo.mi.com/docs/en-US/updates/model), [MiMo models](https://mimo.mi.com/docs/en-US/quick-start/summary/model), [MiMo pricing](https://mimo.mi.com/docs/en-US/price/pay-as-you-go), [MiMo deep-thinking mode](https://mimo.mi.com/docs/en-US/quick-start/usage-guide/text-generation/deep-thinking), [Benchmarking MiMo V2.6 Pro](https://artificialanalysis.ai/models/mimo-v2-6-pro), and [OpenRouter model list](https://openrouter.ai/api/v1/models) (xiaomi/mimo-v2.6-\*, x-ai/grok-4.7; price cross-check)
 - [Tencent Hunyuan Hy3 release](https://www.tencent.com/en-us/articles/2202386.html) and [Hy3 on OpenRouter](https://openrouter.ai/tencent/hy3) (price source; route discount included)
-- [Qwen Cloud text-generation models](https://docs.qwencloud.com/developer-guides/getting-started/text-generation-models) and [Token Plan](https://docs.qwencloud.com/token-plan/overview)
+- [Qwen Cloud text-generation models](https://docs.qwencloud.com/developer-guides/getting-started/text-generation-models), [pricing](https://docs.qwencloud.com/developer-guides/getting-started/pricing), and [Token Plan](https://docs.qwencloud.com/token-plan/overview)
 - [DeepSeek API changelog](https://api-docs.deepseek.com/updates/) and [DeepSeek models and pricing](https://api-docs.deepseek.com/quick_start/pricing/)
 - [MiniMax M3](https://www.minimax.io/blog/minimax-m3)
 - [Z.ai GLM-5.3 guide](https://docs.z.ai/guides/llm/glm-5.3), [GLM-5.3 Flash guide](https://docs.z.ai/guides/vlm/glm-5.3-flash), and [Z.ai pricing](https://docs.z.ai/guides/overview/pricing)

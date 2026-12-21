@@ -49,7 +49,7 @@ An input that names a model or family without a route resolves to that family's 
 | Family | Home route | Basis |
 |---|---|---|
 | `gpt-*` | `codex/*` | the vendor's own CLI, with graded effort as separate argv |
-| `claude-*` (including `claude-opus-5-6` and `claude-sonnet-5-6`) | `claude/*` | the vendor's own CLI, with all five effort levels |
+| `claude-*` | `claude/*` | the vendor's own CLI, with all five effort levels |
 | `grok-4.*` | `grok/*` | the vendor's own coding CLI |
 | `gemini-*` | `agy/*` | the vendor's own coding CLI; `plan` mode only |
 
@@ -70,15 +70,10 @@ Effort support can vary by model even when the CLI accepts the flag. Reject a va
 
 ## Per-route notes
 
-Use Claude Code 2.1.354 or later for Opus and Sonnet 5.6. Pin named versions
-with a full id, as in `/delegate claude/claude-opus-5-6 effort=medium "review this diff"`
-or `/delegate claude/claude-sonnet-5-6 effort=high "debug this test"`. Both support all five effort levels.
-
-Reserve moving aliases such as `opus`, `sonnet`, and `fable` for explicit latest-family requests.
-As of 2026-12-22, `opus` and `sonnet` normally select 5.6. Keep the CLI default
-when no model is requested. Pro, Max, Ultra, Team, and Anthropic API default to
-Opus 5.6, while Enterprise defaults to Opus 5.5. Provider settings, organization
-policy, and fast mode can change the selection. Check [Claude Code model configuration](https://code.claude.com/docs/en/model-config) before relying on an alias.
+Claude Code aliases such as `opus`, `sonnet`, and `fable` move with the latest
+family release. Prefer the full model id (for example, `claude-opus-5-6`) when
+the user names a version or reproducibility matters. The `opus` alias is
+appropriate only for an explicit latest-Opus request.
 
 The prompt is already in argv, so connect stdin to DEVNULL for every current route. In a process API, set the child stdin to DEVNULL. Under rule 2, redirect with `< /dev/null` and never pass the redirect as an argv token. Add a future stdin-consuming route as an explicit exception instead of inheriting an open pipe.
 

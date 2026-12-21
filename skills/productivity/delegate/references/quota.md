@@ -16,6 +16,8 @@ Use the first that applies:
 
 A vendor can change how much a model draws from a subscription pool, for example a usage multiplier on a newly released model. The multiplier lasts only as long as the vendor keeps it, so read the pool when the model changes, and do not scale a past reading by it.
 
+When switching from Opus or Sonnet 5.5 to 5.6, refresh the Claude usage windows on `claude/*`. Matching API prices across versions do not establish a subscription multiplier.
+
 Per-session token or cost logs show spending, not remaining headroom.
 
 Report the time, route, and each window's remaining value, unit, reset, and source. Omit email and credentials. Missing fields stay `unknown`; an error or empty response is `unknown`, not zero. A past reading is not a current one.

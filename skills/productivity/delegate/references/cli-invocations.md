@@ -71,7 +71,7 @@ Effort support can vary by model even when the CLI accepts the flag. Reject a va
 ## Per-route notes
 
 Claude Code aliases such as `opus`, `sonnet`, and `fable` move with the latest
-family release. Prefer the full model id (for example, `claude-opus-5-5`) when
+family release. Prefer the full model id (for example, `claude-opus-5-6`) when
 the user names a version or reproducibility matters. The `opus` alias is
 appropriate only for an explicit latest-Opus request.
 
